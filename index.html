@@ -1,0 +1,481 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>For You</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link
+    href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,600;1,400&family=Inter:wght@300;400;500&display=swap"
+    rel="stylesheet"
+  />
+
+  <style>
+    :root {
+      /* Replace with your collage filename */
+      --collage-image: url("collage.jpg");
+      --accent: #e8b4b8;
+      --accent-glow: rgba(232, 180, 184, 0.45);
+      --glass-bg: rgba(15, 15, 20, 0.62);
+      --glass-border: rgba(255, 255, 255, 0.14);
+      --text-main: #f8f5f2;
+      --text-muted: #d6ccc2;
+    }
+
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+
+    html {
+      scroll-behavior: smooth;
+    }
+
+    body {
+      font-family: "Inter", sans-serif;
+      color: var(--text-main);
+      background-color: #0d0d12;
+      overflow-x: hidden;
+      line-height: 1.8;
+    }
+
+    /* Fixed Background Collage */
+    .collage-bg {
+      position: fixed;
+      inset: 0;
+      z-index: -3;
+      background-image: var(--collage-image);
+      background-size: cover;
+      background-position: center;
+      background-repeat: no-repeat;
+      transform: scale(1.06);
+      filter: blur(4px) brightness(0.55) saturate(1.1);
+      animation: slowZoom 28s ease-in-out infinite alternate;
+    }
+
+    /* Subtle dark vignette overlay for readability */
+    .bg-overlay {
+      position: fixed;
+      inset: 0;
+      z-index: -2;
+      background: radial-gradient(
+        circle at center,
+        rgba(15, 12, 18, 0.35) 0%,
+        rgba(8, 8, 12, 0.82) 100%
+      );
+    }
+
+    /* Floating Canvas Particles */
+    #particles {
+      position: fixed;
+      inset: 0;
+      z-index: -1;
+      pointer-events: none;
+    }
+
+    @keyframes slowZoom {
+      0% {
+        transform: scale(1.05);
+      }
+      100% {
+        transform: scale(1.14);
+      }
+    }
+
+    /* Layout Sections */
+    section {
+      min-height: 100vh;
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      align-items: center;
+      padding: 4rem 1.5rem;
+    }
+
+    /* Hero Section */
+    .hero {
+      text-align: center;
+    }
+
+    .hero h1 {
+      font-family: "Cormorant Garamond", serif;
+      font-size: clamp(2.8rem, 7vw, 5.5rem);
+      font-weight: 400;
+      letter-spacing: 0.03em;
+      text-shadow: 0 4px 30px rgba(0, 0, 0, 0.6);
+      opacity: 0;
+      transform: translateY(24px);
+      animation: fadeUp 1.4s ease forwards;
+    }
+
+    .hero p {
+      margin-top: 1rem;
+      font-size: 1.05rem;
+      color: var(--text-muted);
+      letter-spacing: 0.12em;
+      text-transform: uppercase;
+      opacity: 0;
+      transform: translateY(20px);
+      animation: fadeUp 1.4s ease 0.4s forwards;
+    }
+
+    .scroll-btn {
+      margin-top: 3rem;
+      padding: 0.85rem 2.2rem;
+      border-radius: 999px;
+      border: 1px solid var(--glass-border);
+      background: rgba(255, 255, 255, 0.08);
+      backdrop-filter: blur(8px);
+      color: var(--text-main);
+      font-size: 0.9rem;
+      letter-spacing: 0.1em;
+      text-transform: uppercase;
+      text-decoration: none;
+      transition: all 0.35s ease;
+      opacity: 0;
+      animation: fadeUp 1.4s ease 0.8s forwards;
+    }
+
+    .scroll-btn:hover {
+      background: var(--accent);
+      color: #151218;
+      box-shadow: 0 0 25px var(--accent-glow);
+      transform: translateY(-2px);
+    }
+
+    @keyframes fadeUp {
+      to {
+        opacity: 1;
+        transform: translateY(0);
+      }
+    }
+
+    /* Glass Card (Letter & Proposal) */
+    .glass-card {
+  max-width: 720px;
+  width: 100%;
+  padding: clamp(2rem, 5vw, 4rem);
+  background: var(--glass-bg);
+  backdrop-filter: blur(16px);
+  -webkit-backdrop-filter: blur(16px);
+  border: 1px solid var(--glass-border);
+  border-radius: 24px;
+  box-shadow: 0 25px 60px rgba(0, 0, 0, 0.5);
+  opacity: 1;
+  transform: translateY(0);
+  transition: opacity 0.8s ease, transform 0.8s ease;
+}
+
+
+    .glass-card.visible {
+      opacity: 1;
+      transform: translateY(0);
+    }
+
+    .letter-card h2 {
+      font-family: "Cormorant Garamond", serif;
+      font-size: clamp(2rem, 4vw, 2.8rem);
+      font-weight: 600;
+      color: var(--accent);
+      margin-bottom: 1.5rem;
+    }
+
+    .letter-body p {
+      margin-bottom: 1.35rem;
+      font-size: 1.05rem;
+      color: var(--text-main);
+    }
+
+    .signature {
+      margin-top: 2rem;
+      font-family: "Cormorant Garamond", serif;
+      font-size: 1.8rem;
+      font-style: italic;
+      color: var(--accent);
+      text-align: right;
+    }
+
+    /* Proposal Section */
+    .proposal-card {
+      text-align: center;
+      max-width: 600px;
+    }
+
+    .proposal-card h2 {
+      font-family: "Cormorant Garamond", serif;
+      font-size: clamp(2.4rem, 5vw, 3.6rem);
+      font-weight: 400;
+      margin-bottom: 0.75rem;
+    }
+
+    .proposal-card p {
+      color: var(--text-muted);
+      margin-bottom: 2.5rem;
+    }
+
+    .btn-group {
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      gap: 1.25rem;
+      flex-wrap: wrap;
+      min-height: 60px;
+      position: relative;
+    }
+
+    .btn-yes,
+    .btn-no {
+      padding: 0.9rem 2.6rem;
+      border-radius: 999px;
+      font-size: 1rem;
+      font-weight: 500;
+      cursor: pointer;
+      border: none;
+      transition: transform 0.25s ease, box-shadow 0.25s ease, background 0.25s ease;
+    }
+
+    .btn-yes {
+      background: var(--accent);
+      color: #161318;
+      box-shadow: 0 0 22px var(--accent-glow);
+    }
+
+    .btn-yes:hover {
+      transform: scale(1.07);
+      box-shadow: 0 0 35px rgba(232, 180, 184, 0.75);
+    }
+
+    .btn-no {
+      background: rgba(255, 255, 255, 0.1);
+      color: var(--text-main);
+      border: 1px solid var(--glass-border);
+    }
+
+    /* Celebration state */
+    #celebration {
+      display: none;
+      margin-top: 1.5rem;
+      animation: fadeUp 0.9s ease forwards;
+    }
+
+    #celebration h3 {
+      font-family: "Cormorant Garamond", serif;
+      font-size: 2.2rem;
+      color: var(--accent);
+      margin-bottom: 0.5rem;
+    }
+
+    /* Optional toggle to let her view the clear collage */
+    .collage-toggle {
+      position: fixed;
+      bottom: 1.25rem;
+      right: 1.25rem;
+      z-index: 10;
+      padding: 0.5rem 1rem;
+      border-radius: 999px;
+      border: 1px solid var(--glass-border);
+      background: rgba(15, 15, 20, 0.65);
+      color: var(--text-muted);
+      font-size: 0.8rem;
+      cursor: pointer;
+      backdrop-filter: blur(8px);
+    }
+
+    body.clear-bg .collage-bg {
+      filter: blur(0px) brightness(0.95);
+    }
+    body.clear-bg main {
+      opacity: 0.08;
+      transition: opacity 0.4s ease;
+    }
+  </style>
+</head>
+<body>
+  <!-- Background layers -->
+  <div class="collage-bg" aria-hidden="true"></div>
+  <div class="bg-overlay" aria-hidden="true"></div>
+  <canvas id="particles"></canvas>
+
+  <main>
+    <!-- 1. Hero Section -->
+    <section class="hero">
+      <h1>Hey, Luyanda.</h1>
+      <p>I made something small for you</p>
+      <a href="#letter" class="scroll-btn">Read this</a>
+    </section>
+
+    <!-- 2. Heartfelt Letter Section -->
+    <section id="letter">
+      <article class="glass-card letter-card reveal">
+        <h2>To Mommy,</h2>
+        <div class="letter-body">
+          <!-- WRITE YOUR LETTER HERE -->
+          <p>
+            I have been working on this for a while, Hoped I could give it to you when you were back or after a first date. But i guess it is now or never. 
+          </p>
+          <p>
+            Firstly i wanted to say thank you. No matter what your decision is at the end of this I want you to know that I genuinely enjoyed talking to you those many a nights. I will not lie that we had lacked depth in our time together. 
+          However shallow u may see it to me it was wide and pure. Like syrup not high in volume but very potient.
+          </p>
+         </p>
+         I still want to do so much with you and i want us to grow together... You make my Earthquake!!! 
+         Who knows what the future hold but what i do know is that I would like to spend that future with you... if you would allow me such.
+         <p>
+
+         </p>
+         From the early days on Instagram to long calls on whatapp I feel that I have grown fond of you and I often find myself longing for a connection with you, 
+         It is as if you have put a spell over me.
+         This is a pure confession of my feeling... and I would love to hear yours no matter what is.  
+         </p>
+        </div>
+        <div class="signature">— Forever yours, Cael</div>
+      </article>
+    </section>
+
+    <!-- 3. The Proposal Section -->
+    <section id="question">
+      <div class="glass-card proposal-card reveal">
+        <h2>Will you be my girlfriend?</h2>
+        <p>(Take your time, no pressure... Just that you hold my Heart in your hands.)</p>
+
+        <div class="btn-group" id="btnGroup">
+          <button class="btn-yes" id="yesBtn">Yes</button>
+          <button class="btn-no" id="noBtn">No</button>
+        </div>
+
+        <div id="celebration">
+          <h3>You just made my whole year.</h3>
+          <p>I can't wait for everything ahead of us.</p>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <button class="collage-toggle" id="bgToggle">Peek at collage</button>
+
+  <script>
+    // 1. Scroll-reveal animation for cards
+    const observer = new IntersectionObserver(
+      (entries) => {
+        entries.forEach((entry) => {
+          if (entry.isIntersecting) {
+            entry.target.classList.add("visible");
+          }
+        });
+      },
+      { threshold: 0.2 }
+    );
+
+   document.querySelector(".scroll-btn").addEventListener("click", () => {
+  document.querySelectorAll(".glass-card").forEach((card) => {
+    card.classList.add("visible");
+    card.style.opacity = "1";
+    card.style.transform = "translateY(0)";
+  });
+});
+
+    // 2. Peek at background collage clearly
+    const bgToggle = document.getElementById("bgToggle");
+    bgToggle.addEventListener("click", () => {
+      const isClear = document.body.classList.toggle("clear-bg");
+      bgToggle.textContent = isClear ? "Back to letter" : "Peek at collage";
+    });
+
+    // 3. Playful "No" button dodge
+    const noBtn = document.getElementById("noBtn");
+    function moveNoButton() {
+      const x = Math.random() * 180 - 90;
+      const y = Math.random() * 100 - 50;
+      noBtn.style.transform = `translate(${x}px, ${y}px)`;
+    }
+    noBtn.addEventListener("mouseenter", moveNoButton);
+    noBtn.addEventListener("touchstart", (e) => {
+      e.preventDefault();
+      moveNoButton();
+    });
+
+    // 4. Floating Canvas Particles + Yes Burst
+    const canvas = document.getElementById("particles");
+    const ctx = canvas.getContext("2d");
+    let particles = [];
+    let burstMode = false;
+
+    function resize() {
+      canvas.width = window.innerWidth;
+      canvas.height = window.innerHeight;
+    }
+    window.addEventListener("resize", resize);
+    resize();
+
+    class Particle {
+      constructor(burst = false) {
+        this.reset(burst);
+      }
+      reset(burst = false) {
+        this.x = burst ? canvas.width / 2 : Math.random() * canvas.width;
+        this.y = burst ? canvas.height / 2 : canvas.height + Math.random() * 100;
+        this.size = Math.random() * 3.5 + 1.2;
+        this.speedY = burst ? (Math.random() - 0.5) * 8 : -(Math.random() * 0.6 + 0.2);
+        this.speedX = burst ? (Math.random() - 0.5) * 8 : (Math.random() - 0.5) * 0.4;
+        this.alpha = Math.random() * 0.55 + 0.2;
+        this.color = burst
+          ? ["#e8b4b8", "#ffffff", "#f7d6e0", "#ffd166"][Math.floor(Math.random() * 4)]
+          : "#f8e1e4";
+        this.life = burst ? 140 : Infinity;
+      }
+      update() {
+        this.x += this.speedX;
+        this.y += this.speedY;
+        if (this.life !== Infinity) {
+          this.life--;
+          this.alpha = Math.max(0, this.life / 140);
+          this.speedY += 0.06; // subtle gravity for burst
+        } else if (this.y < -10) {
+          this.reset(false);
+        }
+      }
+      draw() {
+        ctx.save();
+        ctx.globalAlpha = this.alpha;
+        ctx.fillStyle = this.color;
+        ctx.beginPath();
+        ctx.arc(this.x, this.y, this.size, 0, Math.PI * 2);
+        ctx.fill();
+        ctx.restore();
+      }
+    }
+
+    for (let i = 0; i < 45; i++) {
+      const p = new Particle(false);
+      p.y = Math.random() * canvas.height;
+      particles.push(p);
+    }
+
+    function animate() {
+      ctx.clearRect(0, 0, canvas.width, canvas.height);
+      particles = particles.filter((p) => p.life > 0);
+      particles.forEach((p) => {
+        p.update();
+        p.draw();
+      });
+      requestAnimationFrame(animate);
+    }
+    animate();
+
+    // 5. "Yes" button action
+    const yesBtn = document.getElementById("yesBtn");
+    const btnGroup = document.getElementById("btnGroup");
+    const celebration = document.getElementById("celebration");
+
+    yesBtn.addEventListener("click", () => {
+      btnGroup.style.display = "none";
+      celebration.style.display = "block";
+      for (let i = 0; i < 120; i++) {
+        particles.push(new Particle(true));
+      }
+    });
+  </script>
+</body>
+</html>
